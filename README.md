@@ -126,3 +126,177 @@ W VS Code najpopularniejszym sposobem jest użycie rozszerzenia **Markdown PDF**
 5. Plik PDF zostanie wygenerowany w tym samym folderze co plik źródłowy.
 
 Alternatywnie możesz użyć skrótu `Ctrl+Shift+P`, wpisać `Markdown PDF: Export (pdf)` i zatwierdzić klawiszem `Enter`.
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant WB as Web Browser
+    participant DURL as Django URL
+    participant View
+    participant Model
+    participant PSQL as PostgreSQL
+    participant Templates
+
+    User->>WB: Wykonanie akcji
+    WB->>DURL: HTTP
+    DURL->>View: Wybór View
+    View->>Model: Zapyanie ORM
+    Model->>PSQL: Zapytanie SQL
+    PSQL-->>Model: Wynik zapytania
+    Model-->>View: Zapisanie danych
+    View->>Templates: Umieszczenie danych na szablonie
+    Templates-->>WB: Wysłanie szablonu i danych statycznych do przeglądarki
+    WB-->>User: Wyświetlanie strony
+```
+```mermaid
+flowchart TB
+    A[main]-->B[feature/]
+    B-->C[Implementacja funkcjonalności]
+    C-->D[Commit]
+    D-->E[Pushowanie do GitHub]
+    E-->F[Pull Request]
+    F-->G[Code Review]
+    G-->H{Akceptacja}
+    H-->|Tak| I[Merge]
+    H-->|Nie| C
+```
+```mermaid
+graph LR
+
+subgraph Render
+    subgraph Docker_Network["Docker Compose Network"]
+        WEB["web<br/>Django"]
+        DB["db<br/>PostgreSQL"]
+    end
+
+    WEB -->|"TCP 5432"| DB
+    DB --> VOL[(postgres_data)]
+end
+```
+```mermaid
+flowchart TD
+    A[Push lub Pull Request] --> B[Uruchomienie workflow GitHub Actions]
+
+    B --> C[Checkout kodu z repozytorium]
+    C --> D[Konfiguracja środowiska]
+    D --> E[Instalacja zależności]
+
+    E --> F[Statyczna analiza kodu]
+    F --> G{Linter OK?}
+
+    G -- Nie --> X[❌ Pipeline zakończony błędem]
+
+    G -- Tak --> H[Uruchomienie testów]
+
+    H --> I{Testy przeszły?}
+
+    I -- Nie --> X
+
+    I -- Tak --> J[✅ Pipeline zakończony sukcesem]
+```
+```mermaid
+erDiagram
+
+    COURSE ||--o{ MODULE : contains
+    MODULE ||--o{ TOPIC : contains
+    TOPIC ||--o{ QUEST : contains
+    QUEST ||--o{ QUESTION : contains
+    QUESTION ||--o{ ANSWER : has
+    USER ||--o{ RESULTSTOPIC : obtains
+    TOPIC ||--o{ RESULTSTOPIC : concerns
+
+    COURSE {
+        int id PK
+        string title
+        string slug
+        text description
+    }
+
+    MODULE {
+        int id PK
+        int course_id FK
+        string title
+        int order
+    }
+
+    TOPIC {
+        int id PK
+        int module_id FK
+        string title
+    }
+
+    QUEST {
+        int id PK
+        int topic_id FK
+        text content
+    }
+
+    QUESTION {
+        int id PK
+        int quest_id FK
+        text content
+        int order
+    }
+
+    ANSWER {
+        int id PK
+        int question_id FK
+        text content
+        boolean is_correct
+    }
+
+    USER {
+        int id PK
+        string imie
+        string username
+        string email
+    }
+
+    RESULTSTOPIC {
+        int id PK
+        int user_id FK
+        int topic_id FK
+        int score
+        int max_score
+        time time
+        int duration
+        boolean passed
+    }
+```
+```mermaid
+erDiagram
+
+    Klient ||--o{ Rezerwacja : tworzy
+    Pokój ||--o{ Rezerwacja : rezerwowany_w
+    Hotel ||--o{ Pokój : zawiera
+
+    Klient {
+        int id PK
+        string imie
+        string nazwisko
+        string email
+    }
+
+    Hotel {
+        int id PK
+        string nazwa
+        string miasto
+    }
+
+    Pokój {
+        int id PK
+        int hotel_id FK
+        string numer_pomoju
+        int liczebność
+    }
+
+    Rezerwacja {
+        int id PK
+        int klient_id FK
+        int pokoj_id FK
+        date meldunek
+        date wymeldunek
+        double kwota
+        boolean nie_palacy
+    }
+```
